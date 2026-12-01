@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7fb">
+  <meta name="description" content="Aahana Purohit is an applied machine learning engineer and incoming M.S. in Artificial Intelligence student at Texas A&M University. Her interests include uncertainty-aware NLP, retrieval, representation geometry, and reliable agentic systems.">
+  <title>Aahana Purohit | Reliable NLP & AI Systems</title>
+  <style>
+    :root {
+      --bg: #f5f7fb;
+      --surface: #ffffff;
+      --ink: #17243a;
+      --muted: #53627a;
+      --line: #dce3ed;
+      --navy: #142d4e;
+      --blue: #245c9b;
+      --teal: #167b78;
+      --pale: #eaf1f8;
+      --shadow: 0 16px 45px rgba(24, 45, 72, .07);
+      --radius: 18px;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 16px/1.7 Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+    a { color: var(--blue); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .shell { width: min(1100px, calc(100% - 44px)); margin: 0 auto; }
+    .topbar {
+      display: flex; align-items: center; justify-content: space-between; gap: 24px;
+      padding: 23px 0; border-bottom: 1px solid var(--line);
+    }
+    .wordmark { color: var(--navy); font-weight: 800; letter-spacing: .035em; white-space: nowrap; }
+    .wordmark span { color: var(--teal); }
+    .nav { display: flex; flex-wrap: wrap; gap: 20px; font-size: .91rem; }
+    .nav a { color: var(--muted); }
+    .hero { padding: 76px 0 48px; }
+    .eyebrow {
+      display: inline-flex; align-items: center; gap: 9px; color: var(--teal);
+      font-size: .78rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase;
+    }
+    .eyebrow:before { content: ""; width: 24px; height: 2px; background: var(--teal); }
+    h1 {
+      max-width: 900px; margin: 16px 0 18px; color: var(--navy);
+      font-size: clamp(2.65rem, 6vw, 4.9rem); line-height: 1.06; letter-spacing: -.055em;
+    }
+    h1 em { color: var(--blue); font-style: normal; }
+    .roleline { color: var(--teal); font-weight: 700; font-size: 1rem; margin-bottom: 18px; }
+    .intro { max-width: 790px; margin: 0; color: var(--muted); font-size: 1.13rem; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 27px 0 0; }
+    .button {
+      display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+      min-height: 44px; padding: 10px 17px; border: 1px solid var(--line);
+      border-radius: 10px; color: var(--navy); background: var(--surface); font-weight: 700;
+    }
+    .button.primary { background: var(--navy); border-color: var(--navy); color: #fff; }
+    .button:hover { text-decoration: none; transform: translateY(-1px); }
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 42px; }
+    .stat { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 17px 18px; }
+    .stat strong { display: block; color: var(--navy); font-size: 1.55rem; line-height: 1.2; letter-spacing: -.03em; }
+    .stat span { display: block; color: var(--muted); font-size: .8rem; margin-top: 5px; }
+    section { padding: 56px 0; border-top: 1px solid var(--line); }
+    .section-kicker { margin: 0 0 5px; color: var(--teal); text-transform: uppercase; letter-spacing: .12em; font-size: .73rem; font-weight: 800; }
+    h2 { color: var(--navy); margin: 0 0 19px; font-size: clamp(1.75rem, 3vw, 2.2rem); letter-spacing: -.04em; line-height: 1.2; }
+    .section-lead { max-width: 800px; color: var(--muted); margin: -7px 0 25px; }
+    .question {
+      padding: 27px 29px; border: 1px solid #cddbe8; border-left: 4px solid var(--teal);
+      border-radius: 0 var(--radius) var(--radius) 0; background: var(--surface); box-shadow: var(--shadow);
+    }
+    .question p { color: var(--navy); font-size: 1.19rem; line-height: 1.6; font-weight: 600; margin: 0; }
+    .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+    .card {
+      padding: 23px; background: var(--surface); border: 1px solid var(--line);
+      border-radius: var(--radius); box-shadow: 0 6px 24px rgba(24, 45, 72, .035);
+    }
+    .card h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.08rem; line-height: 1.4; }
+    .card p { color: var(--muted); margin: 8px 0; }
+    .card .small-label { color: var(--teal); font-size: .72rem; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+    .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
+    .tag { padding: 4px 9px; border-radius: 999px; background: var(--pale); color: #36516e; font-size: .75rem; }
+    .evidence { margin-top: 13px !important; padding-top: 12px; border-top: 1px solid var(--line); color: var(--navy) !important; font-size: .9rem; }
+    .note { margin-top: 17px; color: var(--muted); font-size: .86rem; }
+    .timeline { border-left: 1px solid #bdcbd9; padding-left: 25px; margin-left: 7px; }
+    .job { position: relative; padding: 0 0 27px; }
+    .job:last-child { padding-bottom: 0; }
+    .job:before { content: ""; position: absolute; width: 10px; height: 10px; left: -31px; top: 9px; background: var(--teal); border: 3px solid var(--bg); border-radius: 50%; }
+    .job h3 { margin: 0; color: var(--navy); font-size: 1.08rem; }
+    .job .date { color: var(--teal); font-size: .86rem; font-weight: 700; }
+    .job p { margin: 8px 0 0; color: var(--muted); }
+    .talks { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+    .talk { padding: 19px 21px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
+    .talk strong { color: var(--navy); display: block; }
+    .talk span { color: var(--muted); font-size: .88rem; }
+    .skills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .skill { border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; background: var(--surface); color: #3a4e68; font-size: .84rem; }
+    .contact-panel { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px; background: var(--navy); border-radius: var(--radius); color: #fff; }
+    .contact-panel h2 { color: #fff; margin-bottom: 8px; }
+    .contact-panel p { max-width: 670px; color: #d4dfeb; margin: 0; }
+    .contact-panel .button { flex: 0 0 auto; background: #fff; color: var(--navy); border-color: #fff; }
+    footer { padding: 28px 0 38px; color: #78869a; font-size: .83rem; }
+    @media (max-width: 760px) {
+      .topbar { align-items: flex-start; flex-direction: column; gap: 12px; }
+      .nav { gap: 13px; }
+      .hero { padding-top: 54px; }
+      .stats { grid-template-columns: repeat(2, 1fr); }
+      .grid, .talks { grid-template-columns: 1fr; }
+      .contact-panel { align-items: flex-start; flex-direction: column; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .button:hover { transform: none; } }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <nav class="topbar" aria-label="Primary navigation">
+      <a class="wordmark" href="#top">AAHANA PUROHIT<span>.</span></a>
+      <div class="nav">
+        <a href="#research">Research</a>
+        <a href="#work">Selected work</a>
+        <a href="#experience">Experience</a>
+        <a href="#talks">Talks</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </nav>
+
+    <header class="hero" id="top">
+      <div class="eyebrow">Applied machine learning · Research-oriented engineering</div>
+      <h1>Making <em>AI systems</em><br>more reliable.</h1>
+      <div class="roleline">Incoming M.S. in Artificial Intelligence · Texas A&amp;M University · Spring 2027</div>
+      <p class="intro">
+        I am a machine learning engineer with experience building and evaluating NLP, retrieval,
+        anomaly-detection, and agentic systems at JPMorgan Chase and Honeywell. My research interests
+        center on uncertainty-aware NLP: understanding when models and retrieval systems are likely
+        to be wrong, how that uncertainty can be measured, and how reliable systems should respond.
+      </p>
+      <div class="hero-actions">
+        <a class="button primary" href="#research">Explore research interests ↓</a>
+        <a class="button" href="mailto:purohitaahana0@gmail.com?subject=Research%20discussion">Email about research</a>
+      </div>
+      <div class="stats" aria-label="Selected work indicators">
+        <div class="stat"><strong>2.7M</strong><span>monthly retrieval requests supported</span></div>
+        <div class="stat"><strong>+5 pp</strong><span>absolute improvement in top-5 retrieval precision</span></div>
+        <div class="stat"><strong>92%</strong><span>text-routing accuracy</span></div>
+        <div class="stat"><strong>82%</strong><span>automated diagnostic coverage</span></div>
+      </div>
+    </header>
+
+    <section id="research">
+      <p class="section-kicker">Research direction</p>
+      <h2>Questions I want to investigate</h2>
+      <p class="section-lead">My interests connect practical experience in large-scale ML systems with open questions in trustworthy and reliable AI.</p>
+      <div class="question">
+        <p>How can uncertainty be estimated and propagated across multi-stage AI systems—especially retrieval-augmented generation—so that models can recognize unreliable evidence, detect distribution shifts, and decide when to answer, retrieve more evidence, or abstain?</p>
+      </div>
+      <div class="grid" style="margin-top:16px">
+        <article class="card">
+          <div class="small-label">01 · Uncertainty &amp; calibration</div>
+          <h3>Reliable retrieval and generation</h3>
+          <p>Studying whether retrieval confidence and embedding-space signals predict downstream errors, and how confidence should influence generation, escalation, or abstention.</p>
+          <div class="tags"><span class="tag">RAG</span><span class="tag">Confidence calibration</span><span class="tag">Dense retrieval</span><span class="tag">Abstention</span></div>
+        </article>
+        <article class="card">
+          <div class="small-label">02 · Representation geometry</div>
+          <h3>Distribution shift and semantic reliability</h3>
+          <p>Understanding how embedding geometry, density, and representation drift can reveal out-of-distribution inputs and unreliable nearest-neighbour matches.</p>
+          <div class="tags"><span class="tag">Embedding spaces</span><span class="tag">OOD detection</span><span class="tag">Manifold analysis</span><span class="tag">Robustness</span></div>
+        </article>
+        <article class="card">
+          <div class="small-label">03 · Reliable agentic systems</div>
+          <h3>Safer multi-step reasoning and tool use</h3>
+          <p>Exploring validation, constrained tool execution, and self-correction mechanisms that reduce error propagation in systems that act across multiple steps.</p>
+          <div class="tags"><span class="tag">LLM agents</span><span class="tag">Tool use</span><span class="tag">ReAct</span><span class="tag">Safety guardrails</span></div>
+        </article>
+        <article class="card">
+          <div class="small-label">04 · Interpretable ML</div>
+          <h3>Understanding model decisions</h3>
+          <p>Using attribution and statistical analysis to examine which signals drive high-impact predictions and when those explanations remain stable.</p>
+          <div class="tags"><span class="tag">SHAP</span><span class="tag">Feature attribution</span><span class="tag">Statistical inference</span></div>
+        </article>
+      </div>
+    </section>
+
+    <section id="work">
+      <p class="section-kicker">Selected work</p>
+      <h2>Research-minded engineering</h2>
+      <p class="section-lead">A selection of projects and systems that demonstrate experience with problem formulation, model design, evaluation, and deployment. Some enterprise work is described only at a high level to respect confidentiality.</p>
+      <div class="grid">
+        <article class="card">
+          <div class="small-label">Retrieval · NLP · JPMorgan Chase</div>
+          <h3>Uncertainty-aware hybrid retrieval</h3>
+          <p><strong>Problem:</strong> Similarity scores alone can be misleading when dense retrieval returns semantically weak or drifting results.</p>
+          <p><strong>Approach:</strong> Worked with BM25 and bge-large-en-v1.5 hybrid retrieval, embedding-norm uncertainty heuristics, and fine-tuned dense representations using task-specific pair generation.</p>
+          <p class="evidence"><strong>Reported outcome:</strong> +5 percentage points in top-5 retrieval precision; system scaled to 2.7M monthly requests at 600 ms P95 latency.</p>
+          <div class="tags"><span class="tag">BM25</span><span class="tag">BGE</span><span class="tag">Hybrid search</span><span class="tag">Uncertainty heuristics</span></div>
+        </article>
+        <article class="card">
+          <div class="small-label">Calibration · Text classification · JPMorgan Chase</div>
+          <h3>Confidence-calibrated text routing</h3>
+          <p><strong>Problem:</strong> High-confidence predictions are not useful unless model confidence reflects the likelihood of being correct.</p>
+          <p><strong>Approach:</strong> Evaluated Platt calibration with hierarchical BERT and MiniLM models; used contrastive learning to improve bi-encoder representations for an imbalanced routing task.</p>
+          <p class="evidence"><strong>Reported outcome:</strong> 92% routing accuracy across 300K+ annual data streams and a 5× reduction in mean time to resolution.</p>
+          <div class="tags"><span class="tag">Platt calibration</span><span class="tag">BERT</span><span class="tag">MiniLM</span><span class="tag">Contrastive learning</span></div>
+        </article>
+        <article class="card">
+          <div class="small-label">OOD detection · Anomaly analysis · JPMorgan Chase</div>
+          <h3>Embedding-space failure-mode detection</h3>
+          <p><strong>Problem:</strong> New or shifting failure patterns can be incorrectly assigned to familiar categories.</p>
+          <p><strong>Approach:</strong> Combined density-based clustering with embedding-manifold analysis and adaptive, per-cluster Mahalanobis-distance thresholds to identify anomalous patterns.</p>
+          <p class="evidence"><strong>Reported outcome:</strong> 82% automated diagnostic coverage across more than 600K log sequences monthly.</p>
+          <div class="tags"><span class="tag">HDBSCAN</span><span class="tag">Mahalanobis distance</span><span class="tag">OOD detection</span><span class="tag">Clustering</span></div>
+        </article>
+        <article class="card">
+          <div class="small-label">Graph ML · Independent selected project</div>
+          <h3>Insider-trading detection via graph reconstruction</h3>
+          <p><strong>Problem:</strong> Unusual behavior may be reflected in relationships among traders, stocks, and news rather than isolated records.</p>
+          <p><strong>Approach:</strong> Formulated anomaly detection as graph reconstruction over time-evolving heterogeneous trader–stock–news relationships using graph autoencoders.</p>
+          <p class="evidence"><strong>Reported outcome:</strong> 87% precision on controlled evaluation sets.</p>
+          <div class="tags"><span class="tag">Graph autoencoders</span><span class="tag">Temporal graphs</span><span class="tag">Anomaly detection</span></div>
+        </article>
+        <article class="card">
+          <div class="small-label">Bachelor's thesis · Information retrieval</div>
+          <h3>Graph-based extractive summarization using LSA</h3>
+          <p><strong>Problem:</strong> Surface-level sentence similarity can miss deeper semantic and topical coherence in extractive summarization.</p>
+          <p><strong>Approach:</strong> Replaced baseline graph-edge formulations with concept-overlap weights derived from latent semantic analysis and an SVD projection space.</p>
+          <p class="evidence"><strong>Reported outcome:</strong> 95% sentiment preservation at 40% compression.</p>
+          <div class="tags"><span class="tag">LSA</span><span class="tag">SVD</span><span class="tag">TextRank</span><span class="tag">Summarization</span></div>
+        </article>
+        <article class="card">
+          <div class="small-label">Agentic systems · JPMorgan Chase</div>
+          <h3>Validated tool-use orchestration</h3>
+          <p><strong>Problem:</strong> Multi-step tool execution can propagate errors or fail silently when actions and intermediate outputs are not validated.</p>
+          <p><strong>Approach:</strong> Co-architected a ReAct-style agentic framework with dynamic validation and self-correction, schema-driven tool definitions, and whitelist-gated execution boundaries.</p>
+          <p class="evidence"><strong>Reported outcome:</strong> Deployed for an internal engineering population of approximately 60K; supported roughly 80K ticket resolutions annually.</p>
+          <div class="tags"><span class="tag">ReAct</span><span class="tag">Tool orchestration</span><span class="tag">JSON validation</span><span class="tag">Guardrails</span></div>
+        </article>
+      </div>
+      <p class="note">The metrics above are summarized from my professional résumé. Enterprise projects are described at a non-confidential level; no internal code, data, prompts, or proprietary implementation details are published here.</p>
+    </section>
+
+    <section id="experience">
+      <p class="section-kicker">Industry experience</p>
+      <h2>Building ML systems in production</h2>
+      <div class="timeline">
+        <div class="job">
+          <h3>Assistant Vice President — Machine Learning Engineer · JPMorgan Chase &amp; Co.</h3>
+          <div class="date">June 2021 – Present · Bengaluru, India</div>
+          <p>Work across agentic systems, enterprise retrieval, text-model calibration, out-of-distribution detection, and explainable risk modeling. Focus on taking ML methods from formulation and evaluation through production deployment.</p>
+        </div>
+        <div class="job">
+          <h3>Machine Learning Engineer · Honeywell Labs</h3>
+          <div class="date">August 2019 – June 2021 · Bengaluru, India</div>
+          <p>Worked on multi-objective optimization for warehouse logistics and ensemble-based anomaly detection for high-frequency IoT data. The optimization work increased system throughput by 23% across a 10K+ SKU setting.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="talks">
+      <p class="section-kicker">Technical communication &amp; invention</p>
+      <h2>Selected presentations</h2>
+      <div class="talks">
+        <div class="talk"><strong>Neural Framework for Release Risk Prediction &amp; Explainable AI</strong><span>JPMorgan Chase AI Summit · Internal technical presentation</span></div>
+        <div class="talk"><strong>Automated Ticket Resolution using Sentence Transformers &amp; Hybrid Filtering</strong><span>JPMorgan Chase DevUp · Internal technical presentation</span></div>
+        <div class="talk"><strong>Neural Network-Based Software Release Risk Prediction</strong><span>Co-inventor · Patent application under filing</span></div>
+        <div class="talk"><strong>Education</strong><span>B.E. in Computer Engineering · Savitribai Phule Pune University · 2019 · GPA 8.10/10</span></div>
+      </div>
+      <p class="note">These presentations are identified as internal technical presentations, not peer-reviewed publications. The patent is described as under filing, not as an issued patent.</p>
+    </section>
+
+    <section>
+      <p class="section-kicker">Methods &amp; tools</p>
+      <h2>Technical toolkit</h2>
+      <div class="skills">
+        <span class="skill">Python</span><span class="skill">Java</span><span class="skill">SQL</span><span class="skill">PySpark</span>
+        <span class="skill">PyTorch</span><span class="skill">TensorFlow</span><span class="skill">Hugging Face</span><span class="skill">Scikit-learn</span>
+        <span class="skill">LightGBM</span><span class="skill">LLMs</span><span class="skill">RAG</span><span class="skill">BM25</span>
+        <span class="skill">Dense retrieval</span><span class="skill">Sentence Transformers</span><span class="skill">Calibration</span><span class="skill">OOD detection</span>
+        <span class="skill">SHAP</span><span class="skill">Graph neural networks</span><span class="skill">Contrastive learning</span><span class="skill">FAISS</span>
+        <span class="skill">OpenSearch</span><span class="skill">AWS</span><span class="skill">Docker</span><span class="skill">Kubernetes</span>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="contact-panel">
+        <div>
+          <p class="section-kicker" style="color:#9bd6cf">Research conversations</p>
+          <h2>Interested in working on reliable AI?</h2>
+          <p>I welcome conversations with Texas A&amp;M faculty and research groups working on NLP, information retrieval, trustworthy machine learning, representation learning, and agentic systems. I would be glad to discuss research fit and potential research assistant opportunities.</p>
+        </div>
+        <a class="button" href="mailto:purohitaahana0@gmail.com?subject=Research%20opportunity%20at%20Texas%20A%26M">Email Aahana ↗</a>
+      </div>
+    </section>
+
+    <footer>© 2026 Aahana Purohit · Incoming M.S. in Artificial Intelligence, Texas A&amp;M University</footer>
+  </div>
+</body>
+</html>
