@@ -83,6 +83,7 @@
     .card h3 { margin: 0 0 8px; color: var(--navy); font-size: 1.2rem; font-weight: 650; line-height: 1.35; letter-spacing: -.01em; }
     .card p { color: var(--muted); margin: 8px 0; }
     .card .small-label { color: var(--teal); font-size: .85rem; font-weight: 600; letter-spacing: 0; text-transform: none; margin-bottom: 4px; }
+    .card p b.k, .intro b.k, .job p b.k { color: var(--navy); font-weight: 650; }
     .tags { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 15px; }
     .tag { padding: 4px 9px; border-radius: 999px; background: var(--pale); color: #36516e; font-size: .75rem; }
     .evidence { margin-top: 13px !important; padding-top: 12px; border-top: 1px solid var(--line); color: var(--navy) !important; font-size: .9rem; }
@@ -98,6 +99,14 @@
     .talk { padding: 19px 21px; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; }
     .talk strong { color: var(--navy); display: block; }
     .talk span { color: var(--muted); font-size: .88rem; }
+    .talk-meta { display: flex; flex-wrap: wrap; align-items: center; margin-top: 8px; font-size: .92rem; color: var(--muted); }
+    .talk-meta span { font-size: inherit; }
+    .talk-meta span + span:before { content: "·"; margin: 0 9px; color: #9aa9bd; }
+    .talk-meta .talk-event { color: var(--teal); font-weight: 650; }
+    .talk-meta .talk-event .ev-gap { margin-left: .4em; }
+    .talk-badge { display: inline-block; margin-top: 12px; padding: 4px 11px; border-radius: 999px; background: var(--pale); color: #36516e; font-size: .8rem; font-weight: 600; }
+    .talk-badge.highlight { background: #dff1ef; color: #0f5f5c; }
+    .talks .talk:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .skills { display: flex; flex-wrap: wrap; gap: 8px; }
     .skill { border: 1px solid var(--line); border-radius: 999px; padding: 6px 11px; background: var(--surface); color: #3a4e68; font-size: .84rem; }
     .contact-panel { display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 28px; background: var(--navy); border-radius: var(--radius); color: #fff; }
@@ -135,11 +144,9 @@
       <div class="eyebrow">Applied AI Engineer · JPMorgan Chase &amp; Co.</div>
       <h1>Building reliable retrieval, NLP and agentic systems.</h1>
       <p class="intro">
-        I design, evaluate and deploy NLP, retrieval, anomaly-detection and agentic systems
-        in production at JPMorgan Chase. I began my career in operations research and machine
-        learning at Honeywell Labs, formulating multi-objective linear programs for warehouse
-        logistics across 10K SKUs, and I bring that optimization mindset to questions of uncertainty: knowing when a model or retrieval system is likely
-        to be wrong, measuring it, and designing systems that respond sensibly.
+        I build and deploy <b class="k">NLP, retrieval, anomaly-detection and agentic systems</b> at JPMorgan Chase.
+        Previously, I applied <b class="k">operations research and machine learning</b> to warehouse optimization at Honeywell Labs.
+        My current interests focus on detecting when models and retrieval systems are likely to fail—and how to respond.
       </p>
       <div class="hero-actions">
         <a class="button primary" href="#research">Explore research interests ↓</a>
@@ -159,7 +166,7 @@
       <h2>Questions I want to investigate</h2>
       <p class="section-lead">My interests connect practical experience in large-scale ML systems with open questions in trustworthy and reliable AI.</p>
       <div class="question">
-        <p>How can uncertainty be estimated and propagated across multi-stage AI systems, especially retrieval-augmented generation, so that models can recognize unreliable evidence, detect distribution shifts, and decide when to answer, retrieve more evidence, or abstain?</p>
+        <p>How can RAG systems estimate and propagate uncertainty, recognize weak evidence and distribution shifts, and decide when to answer or abstain?</p>
       </div>
       <div class="grid" style="margin-top:16px">
         <article class="card">
@@ -192,70 +199,70 @@
     <section id="work">
       <p class="section-kicker">Selected work</p>
       <h2>Research-minded engineering</h2>
-      <p class="section-lead">A selection of projects and systems that demonstrate experience with problem formulation, model design, evaluation, and deployment. Some enterprise work is described only at a high level to respect confidentiality.</p>
+      <p class="section-lead">Selected work spanning model development, evaluation and production deployment. Enterprise projects are summarized at a non-confidential level.</p>
       <div class="grid">
         <article class="card">
           <div class="small-label">Agentic systems · JPMorgan Chase</div>
           <h3>CI/CD troubleshooting agent</h3>
-          <p><strong>Problem:</strong> Multi-step tool execution can propagate errors or fail silently when actions and intermediate outputs are not validated.</p>
-          <p><strong>Approach:</strong> Architected a multi-step ReAct agentic framework with dynamic validation and self-correction loops that halt error propagation across tool-call traces. Built a schema-driven tool registry with recursive JSON validation and whitelist-gated execution across 19 tools, with parallel execution and explicit stop-reason handling to remove silent failure states.</p>
-          <p class="evidence"><strong>Reported outcome:</strong> Deflected 32% of inbound failed pipelines across enterprise infrastructure, contributing to $120M+ in annual productivity savings.</p>
+          <p><strong>Problem:</strong> Multi-step agents can <b class="k">propagate errors or fail silently</b> without validation.</p>
+          <p><strong>Approach:</strong> Built a <b class="k">ReAct workflow</b> with self-correction, recursive JSON validation and allow-listed execution across <b class="k">19 tools</b>.</p>
+          <p class="evidence"><strong>Reported outcome:</strong> Deflected <b class="k">32%</b> of inbound failed pipelines across enterprise infrastructure, contributing to <b class="k">$120M+</b> in annual productivity savings.</p>
           <div class="tags"><span class="tag">ReAct</span><span class="tag">AWS Bedrock</span><span class="tag">Tool registry</span><span class="tag">JSON validation</span><span class="tag">Guardrails</span></div>
         </article>
         <article class="card">
           <div class="small-label">Retrieval · NLP · JPMorgan Chase</div>
           <h3>Uncertainty-aware hybrid retrieval</h3>
-          <p><strong>Problem:</strong> Similarity scores alone can be misleading when dense retrieval returns semantically weak or drifting results.</p>
-          <p><strong>Approach:</strong> Investigated representation spaces in late-fusion hybrid retrieval (BM25 + bge-large-en-v1.5) and engineered embedding-norm uncertainty heuristics to isolate semantic drift and suppress low-confidence generations at query time. Fine-tuned dense embedding models on SQuAD-style pair generation with PEFT.</p>
-          <p class="evidence"><strong>Reported outcome:</strong> +17% absolute lift in top-5 retrieval precision over baseline; scaled to 2.7M monthly requests at 600 ms P95 latency.</p>
+          <p><strong>Problem:</strong> Similarity scores can overstate relevance when dense retrieval returns weak or drifting matches.</p>
+          <p><strong>Approach:</strong> Studied <b class="k">BM25 + bge-large hybrid retrieval</b>, added embedding-norm uncertainty signals, and fine-tuned dense embeddings on SQuAD-style pairs.</p>
+          <p class="evidence"><strong>Reported outcome:</strong> <b class="k">+17% absolute lift in top-5 retrieval precision</b> over baseline; scaled to <b class="k">2.7M monthly requests at 600 ms P95 latency</b>.</p>
           <div class="tags"><span class="tag">BM25</span><span class="tag">bge-large-en-v1.5</span><span class="tag">FAISS</span><span class="tag">PEFT</span><span class="tag">Uncertainty heuristics</span></div>
         </article>
         <article class="card">
           <div class="small-label">Calibration · Text classification · JPMorgan Chase</div>
           <h3>Support ticket recommendation and calibrated routing</h3>
-          <p><strong>Problem:</strong> High-confidence predictions are only useful if model confidence reflects the likelihood of being correct, and manual re-triage is slow.</p>
-          <p><strong>Approach:</strong> Trained a MiniLM bi-encoder with in-batch negatives over a 300K-ticket index to surface similar resolved tickets before ticket creation. Fine-tuned BERT for multi-class queue classification with a Platt-calibrated LightGBM layer, so calibrated confidence routes high-confidence tickets without manual review.</p>
-          <p class="evidence"><strong>Reported outcome:</strong> 92% routing accuracy; mean time to resolution reduced from about 2 days to under 4 hours (about 90%).</p>
+          <p><strong>Problem:</strong> Enterprise support needed accurate ticket recommendations and dependable automated routing at scale.</p>
+          <p><strong>Approach:</strong> Fine-tuned <b class="k">MiniLM</b> for similar-ticket retrieval and <b class="k">BERT</b> for queue classification, using Platt-calibrated scores to guide automated routing.</p>
+          <p class="evidence"><strong>Reported outcome:</strong> <b class="k">92% routing accuracy</b>; mean time to resolution reduced from about 2 days to under 4 hours (<b class="k">about 90%</b>). Conference paper selected for JPMC DevUp, Dallas (<b class="k">48 of nearly 4,000 submissions</b>).</p>
           <div class="tags"><span class="tag">Platt calibration</span><span class="tag">BERT</span><span class="tag">MiniLM</span><span class="tag">LightGBM</span><span class="tag">Contrastive learning</span></div>
         </article>
         <article class="card">
-          <div class="small-label">Deep learning · Explainability · JPMorgan Chase</div>
+          <div class="small-label">Deep learning · Explainability · JPMorgan Chase and IIT Delhi</div>
           <h3>Software release risk prediction</h3>
-          <p><strong>Problem:</strong> Release decisions need an explainable estimate of post-release defect risk.</p>
-          <p><strong>Approach:</strong> Led a neural risk framework over 15K+ daily commit and PR events, using code-churn velocity, test-coverage delta, cyclomatic complexity, dependency-graph centrality shifts and author-level defect history. Applied SHAP Tree Explainer to decompose risk to file and author level.</p>
-          <p class="evidence"><strong>Reported outcome:</strong> Gates deployments on predicted defect probability; led to a patent application (under filing) and talks at JPMC Global DevUp and AI Summit.</p>
+          <p><strong>Problem:</strong> Models trained on open-source code did not generalize reliably to internal repositories, while release decisions needed explainable defect-risk estimates.</p>
+          <p><strong>Approach:</strong> Led a joint research initiative with <b class="k">Prof. Brejesh Lall and postdoctoral researchers at IIT Delhi</b>. Combined unsupervised anomaly detection and hypothesis testing before transitioning to supervised learning as labels became available. Used code, test-coverage, dependency and author-history signals, with <b class="k">SHAP</b> for file- and author-level explanations.</p>
+          <p class="evidence"><strong>Reported outcome:</strong> Gates deployments on predicted defect probability; led to a <b class="k">patent application (under filing)</b> and talks at JPMC Global DevUp and AI Summit.</p>
           <div class="tags"><span class="tag">Deep learning</span><span class="tag">SHAP</span><span class="tag">Hypothesis testing</span><span class="tag">Explainable AI</span></div>
         </article>
         <article class="card">
           <div class="small-label">OOD detection · Anomaly analysis · JPMorgan Chase</div>
           <h3>Embedding-space failure-mode detection</h3>
-          <p><strong>Problem:</strong> New or shifting failure patterns can be incorrectly assigned to familiar categories.</p>
-          <p><strong>Approach:</strong> Combined density-based clustering with embedding-manifold analysis and adaptive, per-cluster Mahalanobis-distance thresholds to identify anomalous patterns.</p>
-          <p class="evidence"><strong>Reported outcome:</strong> 82% automated diagnostic coverage across more than 600K log sequences monthly.</p>
+          <p><strong>Problem:</strong> Emerging failure patterns can be misclassified as familiar categories.</p>
+          <p><strong>Approach:</strong> Combined <b class="k">HDBSCAN</b> with embedding-manifold analysis and adaptive, per-cluster Mahalanobis thresholds.</p>
+          <p class="evidence"><strong>Reported outcome:</strong> <b class="k">82% automated diagnostic coverage</b> across more than 600K log sequences monthly.</p>
           <div class="tags"><span class="tag">HDBSCAN</span><span class="tag">Mahalanobis distance</span><span class="tag">OOD detection</span><span class="tag">Clustering</span></div>
         </article>
         <article class="card">
           <div class="small-label">Graph ML · JPMorgan Chase</div>
           <h3>Insider-trading detection via graph autoencoders</h3>
-          <p><strong>Problem:</strong> Unusual behavior may be reflected in relationships among traders, stocks and news rather than in isolated records.</p>
-          <p><strong>Approach:</strong> Modeled detection as anomaly detection on heterogeneous temporal graphs of trader, stock and news interactions, learning normal relational patterns with a graph autoencoder and flagging high reconstruction error.</p>
-          <p class="evidence"><strong>Reported outcome:</strong> 87% precision on controlled datasets.</p>
+          <p><strong>Problem:</strong> Suspicious behavior may emerge from trader–stock–news relationships rather than isolated records.</p>
+          <p><strong>Approach:</strong> Trained <b class="k">temporal heterogeneous graph autoencoders</b> and flagged relationships with high reconstruction error.</p>
+          <p class="evidence"><strong>Reported outcome:</strong> <b class="k">87% precision on controlled datasets</b>.</p>
           <div class="tags"><span class="tag">Graph autoencoders</span><span class="tag">Temporal graphs</span><span class="tag">Anomaly detection</span></div>
         </article>
         <article class="card">
           <div class="small-label">Operations research · Honeywell Labs</div>
           <h3>Multi-objective warehouse optimization</h3>
-          <p><strong>Problem:</strong> Retrieval speed and clean-pick rate trade off against each other across a large SKU catalog.</p>
-          <p><strong>Approach:</strong> Formulated a weighted multi-objective LP over 10K SKUs using Pareto scalarization, and exposed the speed and accuracy trade-off frontier through interactive what-if dashboards.</p>
-          <p class="evidence"><strong>Reported outcome:</strong> 23% increase in warehouse throughput.</p>
+          <p><strong>Problem:</strong> Warehouse operations needed to balance retrieval speed and picking quality across 10K SKUs.</p>
+          <p><strong>Approach:</strong> Used <b class="k">weighted multi-objective linear programming</b> and Pareto scalarization to map the trade-offs.</p>
+          <p class="evidence"><strong>Reported outcome:</strong> <b class="k">23% increase in warehouse throughput</b>.</p>
           <div class="tags"><span class="tag">MOLP</span><span class="tag">Pareto scalarization</span><span class="tag">Simulation</span><span class="tag">Dashboards</span></div>
         </article>
         <article class="card">
           <div class="small-label">Bachelor's capstone · NLP</div>
           <h3>Graph-based extractive summarization using LSA</h3>
-          <p><strong>Problem:</strong> Surface-similarity edge weights in TextRank miss latent topical coherence.</p>
-          <p><strong>Approach:</strong> Replaced TextRank edge weights with LSA-derived concept-overlap weights over the full semantic space of the document.</p>
-          <p class="evidence"><strong>Reported outcome:</strong> 95% sentiment preservation at 40% compression, outperforming TextRank, LexRank and TF-IDF baselines on ROUGE-1/2/L.</p>
+          <p><strong>Problem:</strong> TextRank's surface-similarity weights can miss latent topical coherence.</p>
+          <p><strong>Approach:</strong> Replaced them with <b class="k">LSA-based concept-overlap weights</b> to capture document-level semantic structure.</p>
+          <p class="evidence"><strong>Reported outcome:</strong> <b class="k">95% sentiment preservation at 40% compression</b>, outperforming TextRank, LexRank and TF-IDF baselines on ROUGE-1/2/L.</p>
           <div class="tags"><span class="tag">LSA</span><span class="tag">TextRank</span><span class="tag">TF-IDF</span><span class="tag">Summarization</span></div>
         </article>
       </div>
@@ -274,21 +281,31 @@
         <div class="job">
           <h3>Machine Learning Engineer · Honeywell Labs</h3>
           <div class="date">August 2019 – June 2021</div>
-          <p>Applied operations research and machine learning. Formulated a weighted multi-objective LP with Pareto scalarization over 10K SKUs, increasing warehouse throughput by 23%. Deployed an Isolation Forest and One-Class SVM ensemble on multivariate IoT sensor streams, with SHAP attribution to the sensor channel and temporal lag behind each anomaly, turning alerts into prioritized pre-failure maintenance work orders.</p>
+          <p>Applied operations research and machine learning. Formulated a weighted multi-objective LP with Pareto scalarization over 10K SKUs, <b class="k">increasing warehouse throughput by 23%</b>. Deployed an <b class="k">Isolation Forest and One-Class SVM ensemble</b> on multivariate IoT sensor streams, with SHAP attribution to the sensor channel and temporal lag behind each anomaly, turning alerts into prioritized pre-failure maintenance work orders.</p>
         </div>
       </div>
     </section>
 
     <section id="talks">
       <p class="section-kicker">Technical communication &amp; invention</p>
-      <h2>Selected presentations</h2>
+      <h2>Selected internal papers and talks</h2>
       <div class="talks">
-        <div class="talk"><strong>Neural Framework for Release Risk Prediction &amp; Explainable AI</strong><span>JPMorgan Chase AI Summit · Internal technical presentation</span></div>
-        <div class="talk"><strong>Automated Ticket Resolution using Sentence Transformers &amp; Hybrid Filtering</strong><span>JPMorgan Chase DevUp · Internal technical presentation</span></div>
-        <div class="talk"><strong>Neural Network-Based Software Release Risk Prediction</strong><span>Co-inventor · Patent application under filing</span></div>
-        <div class="talk"><strong>Education</strong><span>B.E. in Computer Engineering · Savitribai Phule Pune University · 2019 · First Class with Distinction · GPA 8.03/10</span></div>
+        <div class="talk">
+          <strong>Neural Framework for Release Risk Prediction &amp; Explainable AI</strong>
+          <div class="talk-meta"><span class="talk-event">JPMorgan Chase <span class="ev-gap">Global AI Summit</span></span><span>Brooklyn, NY</span></div>
+          <div class="talk-badge">Internal paper and talk</div>
+        </div>
+        <div class="talk">
+          <strong>Automated Ticket Resolution using Sentence Transformers &amp; Hybrid Filtering</strong>
+          <div class="talk-meta"><span class="talk-event">JPMorgan Chase <span class="ev-gap">DevUp</span></span><span>Dallas</span></div>
+          <div class="talk-badge highlight">Conference paper · 48 selected from nearly 4,000 submissions</div>
+        </div>
+        <div class="talk">
+          <strong>Neural Network-Based Software Release Risk Prediction</strong>
+          <div class="talk-meta"><span class="talk-event">Patent application</span><span>Co-inventor</span></div>
+          <div class="talk-badge">Under filing</div>
+        </div>
       </div>
-      <p class="note">These presentations are identified as internal technical presentations, not peer-reviewed publications. The patent is described as under filing, not as an issued patent.</p>
     </section>
 
     <section>
@@ -308,9 +325,9 @@
     <section id="contact">
       <div class="contact-panel">
         <div>
-          <p class="section-kicker" style="color:#9bd6cf">Get in touch</p>
-          <h2>Interested in working on reliable AI?</h2>
-          <p>I am always happy to talk about machine learning, retrieval, and building reliable AI systems. The best ways to reach me are email or LinkedIn.</p>
+          <p class="section-kicker" style="color:#9bd6cf">Contact</p>
+          <h2>Research &amp; professional inquiries</h2>
+          <p>For questions about my work or potential research collaborations, please contact me by email or LinkedIn.</p>
         </div>
         <div class="contact-actions">
           <a class="button" href="mailto:purohitaahana0@gmail.com">Email ↗</a>
